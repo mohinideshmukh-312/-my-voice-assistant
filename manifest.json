@@ -2,11 +2,11 @@
 {
   "name": "My Voice Assistant",
   "short_name": "Voice AI",
-  "description": "A multilingual personal voice assistant",
+  "description": "Your personal multilingual voice assistant",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#080d1d",
   "theme_color": "#101d37",
-  "orientation": "portrait",
-  "icons": []
+  "orientation": "portrait"
 }
