@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Voice Assistant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg,#080d20,#172b50,#080d20);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 28px 22px;
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 25px;
+}
+
+h1 { font-size: 28px; }
+
+.subtitle { color: #b9c8e8; }
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.mic {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg,#00d4ff,#536dfe);
+  color: white;
+  font-size: 45px;
+  margin: 25px auto;
+  cursor: pointer;
+}
+
+#status {
+  color: #7eeaff;
+  min-height: 25px;
+}
+
+#response {
+  background: #ffffff15;
+  padding: 16px;
+  border-radius: 12px;
+  min-height: 55px;
+  overflow-wrap: anywhere;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✨ My AI Assistant</h1>
+<p class="subtitle">Your Personal Voice Assistant</p>
+
+<input id="name" placeholder="Choose name: Pilot, Chinu, Darling">
+
+<select id="language">
+<option value="en-IN">English</option>
+<option value="hi-IN">हिंदी</option>
+<option value="mr-IN">मराठी</option>
+</select>
+
+<button class="mic" onclick="startListening()">🎙️</button>
+
+<p id="status">Tap microphone to speak</p>
+
+<div id="response">Hello! How can I help you?</div>
+
+</div>
+
+<script>
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+function speak(text) {
+
+const message = new SpeechSynthesisUtterance(text);
+
+message.lang = document.getElementById("language").value;
+
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(message);
+
+}
+
+function startListening() {
+
+if (!SpeechRecognition) {
+document.getElementById("status").innerText =
+"Speech recognition is not supported.";
+return;
+}
+
+const recognition = new SpeechRecognition();
+
+recognition.lang =
+document.getElementById("language").value;
+
+recognition.interimResults = false;
+
+document.getElementById("status").innerText =
+"Listening...";
+
+recognition.onresult = function(event) {
+
+const command =
+event.results[0][0].transcript.toLowerCase();
+
+document.getElementById("response").innerText = command;
+
+document.getElementById("status").innerText =
+"Command received!";
+
+handleCommand(command);
+
+};
+
+recognition.onerror = function() {
+
+document.getElementById("status").innerText =
+"Please check microphone permission.";
+
+};
+
+recognition.start();
+
+}
+
+function handleCommand(command) {
+
+const language =
+document.getElementById("language").value;
+
+const assistantName =
+document.getElementById("name").value.trim() ||
+"Assistant";
+
+let reply = "";
+
+if (
+command.includes("hello") ||
+command.includes("नमस्ते") ||
+command.includes("हॅलो")
+) {
+
+reply = "Hello! I am " + assistantName +
+". How can I help you?";
+
+}
+
+else if (
+command.includes("open youtube") ||
+command.includes("यूट्यूब खोलो") ||
+command.includes("यूट्यूब उघड")
+) {
+
+reply = "Opening YouTube";
+window.open("https://www.youtube.com", "_blank");
+
+}
+
+else if (
+command.includes("open google") ||
+command.includes("गूगल खोलो") ||
+command.includes("गूगल उघड")
+) {
+
+reply = "Opening Google";
+window.open("https://www.google.com", "_blank");
+
+}
+
+else {
+
+if (language === "mr-IN") {
+reply = "मला अजून हे समजले नाही. पुन्हा सांगा.";
+}
+
+else if (language === "hi-IN") {
+reply = "मुझे यह समझ नहीं आया। कृपया फिर से बोलिए।";
+}
+
+else {
+reply = "I did not understand. Please try again.";
+}
+
+}
+
+document.getElementById("response").innerText = reply;
+
+speak(reply);
+
+}
+
+</script>
+
+</body>
+</html>
