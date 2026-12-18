@@ -1,0 +1,103 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #18376a, #080d1d 70%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  min-height: 600px;
+  padding: 30px 22px;
+  text-align: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 28px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #b8c9e9;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 14px 0 7px;
+  color: #bcd8ff;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #526b91;
+  border-radius: 12px;
+  background: #101d37;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+.mic {
+  width: 115px;
+  height: 115px;
+  margin: 30px auto 20px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#00d9ff,#526bff);
+  color: white;
+  font-size: 48px;
+  box-shadow: 0 0 35px #00aaff66;
+  cursor: pointer;
+}
+
+.mic:active {
+  transform: scale(.94);
+}
+
+#status {
+  color: #70e8ff;
+  min-height: 25px;
+  margin-bottom: 15px;
+}
+
+#response {
+  padding: 18px;
+  min-height: 65px;
+  border-radius: 14px;
+  background: #ffffff12;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media(max-width:360px) {
+  .container {
+    padding: 22px 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
