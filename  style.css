@@ -8,7 +8,9 @@
 body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #18376a, #080d1d 70%);
+  background:
+    radial-gradient(circle at top, #193b70, transparent 55%),
+    linear-gradient(145deg, #080d1d, #101d37);
   color: white;
   display: flex;
   align-items: center;
@@ -19,35 +21,40 @@ body {
 .container {
   width: 100%;
   max-width: 430px;
-  min-height: 600px;
-  padding: 30px 22px;
+  min-height: 580px;
+  padding: 32px 24px;
   text-align: center;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 28px;
   box-shadow: 0 15px 50px #0008;
+  backdrop-filter: blur(15px);
 }
 
 h1 {
-  font-size: 28px;
+  font-size: 29px;
   margin-bottom: 10px;
+  color: #ffffff;
 }
 
 .subtitle {
   color: #b8c9e9;
   margin-bottom: 28px;
+  font-size: 14px;
 }
 
 label {
   display: block;
   text-align: left;
-  margin: 14px 0 7px;
+  margin: 17px 0 8px;
   color: #bcd8ff;
+  font-size: 14px;
 }
 
-input, select {
+input,
+select {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   border: 1px solid #526b91;
   border-radius: 12px;
   background: #101d37;
@@ -56,45 +63,68 @@ input, select {
   outline: none;
 }
 
+input:focus,
+select:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px #00d9ff44;
+}
+
 .mic {
-  width: 115px;
-  height: 115px;
-  margin: 30px auto 20px;
+  width: 120px;
+  height: 120px;
+  margin: 32px auto 20px;
+  display: block;
   border: none;
   border-radius: 50%;
-  background: linear-gradient(135deg,#00d9ff,#526bff);
+  background: linear-gradient(135deg, #00d9ff, #526bff);
   color: white;
   font-size: 48px;
   box-shadow: 0 0 35px #00aaff66;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .mic:active {
-  transform: scale(.94);
+  transform: scale(0.93);
 }
 
 #status {
   color: #70e8ff;
   min-height: 25px;
   margin-bottom: 15px;
+  font-size: 14px;
 }
 
 #response {
   padding: 18px;
-  min-height: 65px;
+  min-height: 70px;
   border-radius: 14px;
   background: #ffffff12;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  color: #ffffff;
+}
+
+#saveButton {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00d9ff, #526bff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 button {
   cursor: pointer;
 }
 
-@media(max-width:360px) {
+@media (max-width: 360px) {
   .container {
-    padding: 22px 15px;
+    padding: 24px 16px;
   }
 
   h1 {
