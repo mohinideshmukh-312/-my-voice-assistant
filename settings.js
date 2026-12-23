@@ -1,5 +1,5 @@
 
-const DEFAULT_NAME = "Bryan";
+const DEFAULT_NAME = "AIpilot";
 const DEFAULT_LANGUAGE = "en-IN";
 
 function saveSettings() {
